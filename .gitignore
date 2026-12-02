@@ -1,0 +1,7 @@
+# Never commit credentials, original n8n Cloud exports or private logs
+*_private.json
+*credentials*.json
+.env
+.env.*
+__pycache__/
+.DS_Store

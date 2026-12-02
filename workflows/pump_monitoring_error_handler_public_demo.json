@@ -1,0 +1,52 @@
+{
+  "name": "Pump Monitoring - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e4e16a63-9d66-4edd-88f0-e5545c0f5262",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "Pump Monitoring — WORKFLOW ERROR",
+        "emailType": "text",
+        "message": "=\nPUMP MONITORING - WORKFLOW ERROR\n================================\n\nAn automation execution has failed.\n\nWORKFLOW INFORMATION\n--------------------------------\nWorkflow:\n{{ $json.workflow.name }}\n\nFailed Node:\n{{ $json.execution?.lastNodeExecuted || 'Unknown' }}\n\nError Message:\n{{ $json.execution?.error?.message || $json.trigger?.error?.message || 'Unknown error' }}\n\nExecution Details:\n{{ $json.execution?.url || 'Not available' }}\n\n--------------------------------\nRECOMMENDED ACTION\n\n1. Open the failed execution.\n2. Identify the failed node.\n3. Investigate the error message.\n4. Correct the problem and verify the workflow.\n\n================================\nAUTOMATED SYSTEM ERROR NOTIFICATION\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "24d6b84b-0a63-491a-b0a5-e29b7dafa9dc",
+      "name": "Send a message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
