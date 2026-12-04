@@ -1,11 +1,11 @@
-# Technical Audit Findings — 02 December 2026
+# Technical Audit Findings
 
 ## Sources actually inspected
 
-- Uploaded `Pump Condition Monitoring — V2 Scheduled_30.11.26.json`: 16 nodes and their saved connections/parameters (snapshot dated 30 November).
-- Uploaded `Pump Monitoring - Error Handler.json` (separate export received 2 December): 2 nodes, Error Trigger connected to Gmail; the original marks `active=true`, uses `emailType=text`, and contains account-specific recipient/credential details. Screenshots from 1 December separately show the actual intentionally failed execution triggered a diagnostic email.
-- Uploaded `Pump_Condition_Monitoring_Log - Dashboard.csv`: 43 timestamp/vibration/limit readings. **This is the Dashboard worksheet export**, not the complete multi-column `Sheet1` log.
-- Uploaded `Pump_Alarm_State.csv`: 1 data record, equipment Pump P-101, `last_state=NORMAL`, `last_change_at=2026-11-30T09:56:02.421+01:00`.
+- `Pump Condition Monitoring — V2 Scheduled_30.11.26.json`: 16 nodes and their saved connections/parameters.
+- `Pump Monitoring - Error Handler.json`: 2 nodes, Error Trigger connected to Gmail; the original marks `active=true`, uses `emailType=text`, and contains account-specific recipient/credential details. Screenshots from 1 December separately show the actual intentionally failed execution triggered a diagnostic email.
+- `Pump_Condition_Monitoring_Log - Dashboard.csv`: 43 timestamp/vibration/limit readings. **This is the Dashboard worksheet export**, not the complete multi-column `Sheet1` log.
+- `Pump_Alarm_State.csv`: 1 data record, equipment Pump P-101, `last_state=NORMAL`, `last_change_at=2026-11-30T09:56:02.421+01:00`.
 - Screenshots shared in this conversation: successful branch tests, dashboard, HIGH and recovery emails, and Error Handler verification.
 
 ## Findings and disposition
