@@ -27,14 +27,12 @@
 - Threshold classification used in the audit: **HIGH if value > 7.1**; equality 7.1 is NORMAL.
 - Minimum observed vibration: 4.3 mm/s; maximum: 9.8 mm/s; arithmetic mean: 7.01 mm/s.
 - First observation: `2026-11-22T22:07:29.401+01:00`. Last: `2026-11-30T10:11:59.186+01:00`.
-- The dashboard CSV lacks the raw log's pressure, temperature, condition, recommended action and `alarm_active` columns. Their complete 43-row histories **cannot be audited using these three uploads**.
+- The dashboard CSV lacks the raw log's pressure, temperature, condition, recommended action and `alarm_active` columns.
 - Counts of distinct alarm transitions, emails delivered, or failure rates are **not independently recoverable** from this dashboard CSV.
 
 ## Security and privacy review
 
-The original **main and Error Handler** JSON files contain private destination email addresses, credential metadata and instance-specific identifiers. The main export also has document/table IDs and project URLs. Do **not** publish that raw file. Both repository demonstration JSON files remove these identifiers and use nonfunctional placeholder recipients. The included screenshots contain no displayed email address or internal instance URL.
-
-No plain-text OAuth access tokens were observed in the uploaded JSON. That does not make the entire original export suitable for public release.
+The original **main and Error Handler** JSON files contain private destination email addresses, credential metadata and instance-specific identifiers. The main export also has document/table IDs and project URLs. Both repository demonstration JSON files remove these identifiers and use nonfunctional placeholder recipients.
 
 ## Residual production risks
 
@@ -50,5 +48,3 @@ No plain-text OAuth access tokens were observed in the uploaded JSON. That does 
 - The error message references `workflow.name`, `execution.lastNodeExecuted`, `execution.error.message` (with trigger-level fallback), and `execution.url`.
 - Original export declares `active=true` but public template is deliberately **inactive** and uncredentialed.
 - One controlled failure was previously observed from the separate `Error Handler Verification Test` workflow, which showed `Stop and Error` and the deliberate test-failure message. The sanitized handler has not been rerun.
-- The Gmail notification transport can fail independently, so email is not a guaranteed incident-delivery channel.
-- No plain-text OAuth token was present in either inspected JSON.
