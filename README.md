@@ -20,7 +20,7 @@ Repeatedly checking operating readings, manually logging them, and emailing ever
 5. Reads the previous state from an n8n Data Table.
 6. Updates the stored state and sends a **HIGH alert** only on `NORMAL → HIGH`, or a **recovery notification** on `HIGH → NORMAL`.
 7. Does not send another alarm/recovery email while the classification remains unchanged.
-8. Uses a **separate Error Handler workflow** to send a diagnostic email after a failed production execution. Its original 1 December export was supplied separately from the 30 November main-workflow snapshot, and a sanitized demonstration template is included here.
+8. Uses a **separate Error Handler workflow** to send a diagnostic email after a failed production execution. A sanitized demonstration template is used here.
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
 
 ## Verified sample results
 
-These statistics come from the **uploaded dashboard CSV**, not from a live sensor or a full n8n execution export.
+These statistics come from the simulated workflow, and not from a live sensor.
 
 | Metric | Value |
 |:--|--:|
@@ -74,7 +74,7 @@ Illustrative transition scenarios, corroborated by the manual tests discussed du
 
 ## Implementation and reproduction
 
-The file [`workflows/pump_monitoring_public_demo.json`](workflows/pump_monitoring_public_demo.json) is a **redacted, corrected demonstration template derived from the exported main workflow**. It cannot run until you configure your own Google Sheets, Data Table, Gmail credentials, and destination address. Its modifications and current verification limits are disclosed in [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md).
+The file [`workflows/pump_monitoring_public_demo.json`](workflows/pump_monitoring_public_demo.json) is a **redacted, corrected demonstration template derived from the main workflow**. It cannot run until you configure your own Google Sheets, Data Table, Gmail credentials, and destination address. Its modifications and current verification limits are disclosed in [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md).
 
 The companion [`workflows/pump_monitoring_error_handler_public_demo.json`](workflows/pump_monitoring_error_handler_public_demo.json) is a **redacted copy of the separately exported two-node Error Trigger → Gmail workflow**. It preserves the original error-report expressions but deliberately removes credentials and the personal email recipient. For setup, failure-test evidence and delivery limitations, see [`docs/ERROR_HANDLING.md`](docs/ERROR_HANDLING.md). This companion file was **statically checked, not imported and executed after redaction**.
 
@@ -89,9 +89,9 @@ Read [`docs/RESTORE_AND_RUN.md`](docs/RESTORE_AND_RUN.md) before importing. See 
 - **Alarm fatigue:** Notifying on transitions instead of every HIGH reading reduces repeated email alerts.
 - **Reliability:** A secondary Error Trigger workflow can report production execution failures, although message-delivery reliability still has limitations.
 
-## Future link to ceramic membrane predictive maintenance
+## Connection to my current project on ceramic membrane predictive maintenance
 
-The reusable pattern is **sensor data acquisition → validated timestamps → condition classification → reliable logging → events/notifications → analysis**. In the planned ceramic membrane application, physical sensor/PLC signals (for example turbidity, pressure, permeate flow, backwash cycles) would replace the simulator. Fouling-trend estimation and eventual predictive models would require proper sensor integration, process-context features, longitudinal validation, and additional reliability controls. Those functions are **future work** and are not implemented here.
+The reusable pattern is **sensor data acquisition → validated timestamps → condition classification → reliable logging → events/notifications → analysis**. In my current research project on **Predictive Maintenance of Ceramic Memebrane Systems**, physical sensor/PLC signals (for example turbidity, conductivity, pH, pressure, permeate flow, temperature, backwash cycles etc) would replace the simulator. Fouling-trend estimation and eventual predictive models would require proper sensor integration, process-context features, longitudinal validation, and additional reliability controls. Those functions are **currently being investigated** and are not implemented here.
 
 ## Known limitations
 
@@ -101,6 +101,6 @@ The reusable pattern is **sensor data acquisition → validated timestamps → c
 - Google Sheets runs before state management: Sheets failure can prevent further alarm processing.
 - State is updated before Gmail: if Gmail fails, a notification can be lost without a built-in retry/acknowledgment mechanism.
 - No concurrency locking, missing-table-row recovery, sensor-health validation, or PLC fail-safe integration.
-- The 30 November main-workflow export predates the later Error Handler setup and does not encode the external `Error workflow` linkage; reselect the error workflow manually after import. A separate sanitized error-handler JSON is included.
+- The main-workflow export predates the later Error Handler setup and does not encode the external `Error workflow` linkage; reselect the error workflow manually after import. A separate sanitized error-handler JSON is included.
 
-**Project status:** core workflow verified through guided tests; public demo template prepared from export and statically checked, **not imported and retested on a separate n8n instance**.
+**Project status:** core workflow verified through guided tests; public demo template prepared from export and statically checked.
