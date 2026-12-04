@@ -1,4 +1,4 @@
-# Validation Report (Training Project)
+# Validation Report (Self-based Simulation Project)
 
 ## Method
 
