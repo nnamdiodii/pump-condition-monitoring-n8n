@@ -41,3 +41,15 @@ assert '$json.execution?.error?.message' in es['Send a message']['parameters']['
 assert all('credentials' not in node and 'webhookId' not in node for node in e['nodes'])
 assert 'meta' not in e and 'id' not in e
 print('Separate Error Handler static checks passed; no n8n runtime test performed.')
+
+# Full ten-column log audit (static, offline).
+full_rows=list(csv.DictReader((root/'data/pump_monitoring_full_log.csv').open(newline='',encoding='utf-8')))
+expected_fields=['timestamp','equipment','vibration_mm_s','limit_mm_s','temperature_c','pressure_bar','priority','condition','recommended_action','alarm_active']
+assert len(full_rows)==43
+assert list(full_rows[0].keys())==expected_fields
+assert all(all(row.get(field,'').strip() for field in expected_fields) for row in full_rows)
+assert all((float(row['vibration_mm_s'])>float(row['limit_mm_s']))==(row['priority']=='HIGH') for row in full_rows)
+assert all((row['priority']=='HIGH')==(row['alarm_active']=='TRUE') for row in full_rows)
+assert set(row['temperature_c'] for row in full_rows)=={'76'}
+assert set(row['pressure_bar'] for row in full_rows)=={'4.5'}
+print('Complete monitoring log checks passed (43 rows, 10 fields, no classification mismatches).')

@@ -9,5 +9,33 @@
   "mean_vibration_mm_s": 7.01,
   "limit_mm_s": 7.1,
   "first_timestamp": "2026-11-22T22:07:29.401+01:00",
-  "last_timestamp": "2026-11-30T10:11:59.186+01:00"
+  "last_timestamp": "2026-11-30T10:11:59.186+01:00",
+  "source_file": "data/pump_monitoring_full_log.csv",
+  "records_validated": 43,
+  "fields_per_record": 10,
+  "fields": [
+    "timestamp",
+    "equipment",
+    "vibration_mm_s",
+    "limit_mm_s",
+    "temperature_c",
+    "pressure_bar",
+    "priority",
+    "condition",
+    "recommended_action",
+    "alarm_active"
+  ],
+  "complete_record_count": 43,
+  "distinct_timestamps": 43,
+  "rule_classification_mismatches": 0,
+  "alarm_active_mismatches": 0,
+  "temperature_c_constant": 76.0,
+  "pressure_bar_constant": 4.5,
+  "temperature_c_unique_values": 1,
+  "pressure_bar_unique_values": 1,
+  "notes": [
+    "Mixed manual and scheduled simulated tests; timestamp intervals are not uniform.",
+    "HIGH rows are samples, not unique alarm notifications.",
+    "Temperature and pressure are fixed simulated context values; threshold decision uses vibration only."
+  ]
 }

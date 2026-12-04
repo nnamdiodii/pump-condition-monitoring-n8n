@@ -2,7 +2,7 @@
 
 ## Method
 
-Static audit of the supplied 30 November **main** workflow JSON, separately exported Error Handler JSON and two CSV exports, combined with the user's previously shared screenshots from manual and scheduled tests. No live n8n instance was connected for independent execution in this review; the public template has **not** been imported/retested after redaction.
+Static audit of the supplied 30 November **main** workflow JSON, separately exported Error Handler JSON and the original dashboard CSV, the complete ten-column monitoring CSV, and the state-table export, combined with the user's previously shared screenshots from manual and scheduled tests. No live n8n instance was connected for independent execution in this review; the public template has **not** been imported/retested after redaction.
 
 ## Test evidence matrix
 
@@ -22,13 +22,22 @@ Static audit of the supplied 30 November **main** workflow JSON, separately expo
 
 ## CSV analysis
 
+Full-source dataset: [`data/pump_monitoring_full_log.csv`](../data/pump_monitoring_full_log.csv). Chart-only extract: [`data/pump_vibration_observations.csv`](../data/pump_vibration_observations.csv).
+
+- Complete log: **43 rows × 10 columns = 430 populated field values**; no missing values in the required ten fields.
+- Chart-only dataset: **43 rows × 3 columns** (timestamp, vibration, vibration limit).
+- Timestamp integrity: **43 distinct, parseable ISO 8601 timestamps**, in chronological order.
+- Rule consistency: **0 mismatches** between `vibration > 7.1` and HIGH/NORMAL priority; **0 mismatches** between priority and `alarm_active`.
 - Number of exported data points: **43**.
 - Vibration limit: **7.1 mm/s**, constant in the exported dashboard data.
 - HIGH points: **21** (**48.8%**); NORMAL points: **22** (**51.2%**).
 - Range: **4.3 to 9.8 mm/s**.
+- Temperature: **76 °C for all 43 rows**, a fixed contextual simulated parameter, not evaluated for alarms.
+- Pressure: **4.5 bar for all 43 rows**, a fixed contextual simulated parameter, not evaluated for alarms.
+- Equipment ID: **Pump P-101** in all rows.
 - State snapshot: Pump P-101 was **NORMAL** at `2026-11-30T09:56:02.421+01:00`.
 
-The dataset includes manually generated tests and some scheduled runs. **Do not infer sample duration, independent event counts, or physical equipment reliability metrics from these mixed records.**
+The complete ten-field dataset contains both manually generated tests and some scheduled runs. **Do not infer sample duration, independent event counts, or physical equipment reliability metrics from these mixed records.**
 
 ## Acceptance criteria for a future production extension
 

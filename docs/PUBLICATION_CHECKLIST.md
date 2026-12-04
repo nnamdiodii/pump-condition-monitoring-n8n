@@ -9,3 +9,10 @@
 - [x] The separately exported Error Handler was sanitized to remove the email address, credential references, instance metadata, workflow ID and webhook ID; its placeholder recipient must be configured after import.
 - [ ] Confirm the main workflow’s Error workflow setting points at the imported Error Handler and run one controlled scheduled failure test before claiming the *re-imported* bundle works.
 - [ ] Check the project page in GitHub preview for correct image paths and Mermaid rendering.
+
+## Full logger evidence (updated release)
+
+- [ ] Verify `data/pump_monitoring_full_log.csv` contains exactly 43 rows and the 10 documented columns.
+- [ ] Keep `data/pump_vibration_observations.csv` as a chart-only subset; do not describe it as the complete log.
+- [ ] State clearly that temperature (76 °C) and pressure (4.5 bar) are fixed simulated context values, not independent alert rules.
+- [ ] Confirm the public README contains no claims of live plant sensors or predictive AI.

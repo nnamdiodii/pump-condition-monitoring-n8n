@@ -20,7 +20,7 @@ Repeatedly checking operating readings, manually logging them, and emailing ever
 5. Reads the previous state from an n8n Data Table.
 6. Updates the stored state and sends a **HIGH alert** only on `NORMAL → HIGH`, or a **recovery notification** on `HIGH → NORMAL`.
 7. Does not send another alarm/recovery email while the classification remains unchanged.
-8. Uses a **separate Error Handler workflow** to send a diagnostic email after a failed production execution. A sanitized demonstration template is used here.
+8. Uses a **separate Error Handler workflow** to send a diagnostic email after a failed production execution. Its original 1 December export was supplied separately from the 30 November main-workflow snapshot, and a sanitized demonstration template is included here.
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
 
 ## Verified sample results
 
-These statistics come from the simulated workflow, and not from a live sensor.
+These statistics are cross-checked against the **complete ten-column monitoring log** (`data/pump_monitoring_full_log.csv`). The dashboard-only extract is retained separately as `data/pump_vibration_observations.csv`. Neither dataset represents live sensor data or a full n8n execution-history export.
 
 | Metric | Value |
 |:--|--:|
@@ -52,6 +52,16 @@ These statistics come from the simulated workflow, and not from a live sensor.
 | Minimum vibration | **4.3 mm/s** |
 | Configured vibration limit | **7.1 mm/s** |
 | Exported observation period | **22–30 November 2026** |
+| Complete monitoring records | **43/43 populated across all 10 fields** |
+| Rule / alarm-flag inconsistencies | **0 / 0** |
+| Temperature in all records | **76 °C (fixed simulation input)** |
+| Pressure in all records | **4.5 bar (fixed simulation input)** |
+
+### Complete telemetry and decision record
+
+The full log contains **ten fields per sample**: `timestamp`, `equipment`, `vibration_mm_s`, `limit_mm_s`, `temperature_c`, `pressure_bar`, `priority`, `condition`, `recommended_action`, and `alarm_active`. Only `vibration_mm_s` is assessed against a configured limit; temperature and pressure are included as **fixed contextual simulation inputs**, not independently evaluated or trended sensor channels. The final four fields record the computed classification and action. All 43 records were complete, with 43 unique ISO 8601 timestamps and no mismatches between threshold decisions, priority and alarm flag.
+
+This supports a more accurate scope description: **multi-parameter data logging with single-parameter, rule-based alarm evaluation**. The mixed manual/scheduled tests should not be mistaken for continuous uniformly sampled plant telemetry.
 
 **HIGH readings are not unique alarm events.** Multiple HIGH observations can belong to the same continuously active alarm. The CSV does not contain a per-event notification history, so it cannot establish a count of sent emails.
 
@@ -74,9 +84,11 @@ Illustrative transition scenarios, corroborated by the manual tests discussed du
 
 ## Implementation and reproduction
 
-The file [`workflows/pump_monitoring_public_demo.json`](workflows/pump_monitoring_public_demo.json) is a **redacted, corrected demonstration template derived from the main workflow**. It cannot run until you configure your own Google Sheets, Data Table, Gmail credentials, and destination address. Its modifications and current verification limits are disclosed in [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md).
+The file [`workflows/pump_monitoring_public_demo.json`](workflows/pump_monitoring_public_demo.json) is a **redacted, corrected demonstration template derived from the exported main workflow**. It cannot run until you configure your own Google Sheets, Data Table, Gmail credentials, and destination address. Its modifications and current verification limits are disclosed in [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md).
 
 The companion [`workflows/pump_monitoring_error_handler_public_demo.json`](workflows/pump_monitoring_error_handler_public_demo.json) is a **redacted copy of the separately exported two-node Error Trigger → Gmail workflow**. It preserves the original error-report expressions but deliberately removes credentials and the personal email recipient. For setup, failure-test evidence and delivery limitations, see [`docs/ERROR_HANDLING.md`](docs/ERROR_HANDLING.md). This companion file was **statically checked, not imported and executed after redaction**.
+
+For the evidence supplied by the complete logger and the limits of temperature/pressure interpretation, see [`docs/FULL_LOG_ASSESSMENT.md`](docs/FULL_LOG_ASSESSMENT.md). Download the [full ten-column simulated monitoring log](data/pump_monitoring_full_log.csv) or the [three-column chart extract](data/pump_vibration_observations.csv).
 
 Read [`docs/RESTORE_AND_RUN.md`](docs/RESTORE_AND_RUN.md) before importing. See [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) for all field definitions and [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md) for the evidence and test scope.
 
@@ -89,18 +101,18 @@ Read [`docs/RESTORE_AND_RUN.md`](docs/RESTORE_AND_RUN.md) before importing. See 
 - **Alarm fatigue:** Notifying on transitions instead of every HIGH reading reduces repeated email alerts.
 - **Reliability:** A secondary Error Trigger workflow can report production execution failures, although message-delivery reliability still has limitations.
 
-## Connection to my current project on ceramic membrane predictive maintenance
+## Future link to ceramic membrane predictive maintenance
 
-The reusable pattern is **sensor data acquisition → validated timestamps → condition classification → reliable logging → events/notifications → analysis**. In my current research project on **Predictive Maintenance of Ceramic Memebrane Systems**, physical sensor/PLC signals (for example turbidity, conductivity, pH, pressure, permeate flow, temperature, backwash cycles etc) would replace the simulator. Fouling-trend estimation and eventual predictive models would require proper sensor integration, process-context features, longitudinal validation, and additional reliability controls. Those functions are **currently being investigated** and are not implemented here.
+The reusable pattern is **sensor data acquisition → validated timestamps → condition classification → reliable logging → events/notifications → analysis**. In the planned ceramic membrane application, physical sensor/PLC signals (for example turbidity, pressure, permeate flow, backwash cycles) would replace the simulator. Fouling-trend estimation and eventual predictive models would require proper sensor integration, process-context features, longitudinal validation, and additional reliability controls. Those functions are **future work** and are not implemented here.
 
 ## Known limitations
 
-- Data are simulated; temperature and pressure in the saved sample workflow are fixed values.
+- All values are simulated; temperature **76 °C** and pressure **4.5 bar** remain fixed throughout the complete log and are not used in the alarm classification.
 - The 7.1 mm/s threshold is a demonstration rule; no real machine alarm limit has been validated.
 - Independent random samples in the public demo do not represent physical degradation or persistent equipment faults.
 - Google Sheets runs before state management: Sheets failure can prevent further alarm processing.
 - State is updated before Gmail: if Gmail fails, a notification can be lost without a built-in retry/acknowledgment mechanism.
 - No concurrency locking, missing-table-row recovery, sensor-health validation, or PLC fail-safe integration.
-- The main-workflow export predates the later Error Handler setup and does not encode the external `Error workflow` linkage; reselect the error workflow manually after import. A separate sanitized error-handler JSON is included.
+- The 30 November main-workflow export predates the later Error Handler setup and does not encode the external `Error workflow` linkage; reselect the error workflow manually after import. A separate sanitized error-handler JSON is included.
 
-**Project status:** core workflow verified through guided tests; public demo template prepared from export and statically checked.
+**Project status:** core workflow verified through guided tests; public demo template prepared from export and statically checked, **not imported and retested on a separate n8n instance**.

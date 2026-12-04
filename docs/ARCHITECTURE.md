@@ -33,6 +33,10 @@ flowchart LR
  DB -.HIGH to NORMAL.-> RE
 ```
 
+## Logged data versus alarm logic
+
+Each processed record carries `timestamp`, `equipment`, simulated `vibration_mm_s`, `limit_mm_s`, `temperature_c` (76 °C), `pressure_bar` (4.5 bar), plus derived `priority`, `condition`, `recommended_action`, and `alarm_active`. **Only vibration is compared to the alarm threshold.** Temperature and pressure supply context for emails and log rows; they are not independent condition-monitoring decisions or evidence of sensor acquisition. Historical data is stored in Google Sheets, while the separate n8n Data Table stores only the latest alarm state.
+
 ## Clarification: TRUE, FALSE, HIGH, and NORMAL
 
 The first IF node asks whether **vibration > 7.1**. TRUE routes to HIGH; FALSE routes to NORMAL. On the HIGH branch, the *second* IF asks whether the **stored previous state was NORMAL**. A TRUE answer there means a new HIGH transition. On the NORMAL branch, a TRUE answer to **Was Previously HIGH?** means the pump just recovered. TRUE/FALSE are answers to different questions and are not equivalent to HIGH/NORMAL labels.

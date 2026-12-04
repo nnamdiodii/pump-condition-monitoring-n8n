@@ -15,7 +15,9 @@
 | `recommended_action` | string | — | Suggested operator response in simulation |
 | `alarm_active` | boolean | — | True for HIGH; false for NORMAL |
 
-The supplied Dashboard CSV contains only `timestamp`, `vibration_mm_s`, and `limit_mm_s`. It does **not** contain the entire original monitoring log's ten fields. The sample file in this repo retains exactly these three CSV fields rather than inventing the missing ones.
+The full source log, [`data/pump_monitoring_full_log.csv`](../data/pump_monitoring_full_log.csv), contains **all ten fields for 43 records**. The separate [`data/pump_vibration_observations.csv`](../data/pump_vibration_observations.csv) contains **only the three columns used by the line chart**. The earlier portfolio release used only that limited dashboard extract; the full log is now included without inventing fields.
+
+**Data provenance and semantics:** The readings are simulated, not acquired from plant instruments. `temperature_c` is exactly **76** in all records, and `pressure_bar` is exactly **4.5** in all records. Neither has a tested alarm threshold. The only configured threshold in this version is `vibration_mm_s > limit_mm_s`. `priority`, `condition`, `recommended_action`, and `alarm_active` are derived categorical/control fields, not independent sensors. Timestamp strings are ISO 8601 with local offsets and represent the logging node's execution time.
 
 ## Persistent state table
 
