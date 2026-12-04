@@ -32,9 +32,6 @@ The original portfolio package included a three-column dashboard extract suffici
 - These are simulated values; no physical pump, sensor, PLC, fieldbus or SCADA interface has been validated.
 - The log combines manual and scheduled tests with uneven intervals. Do not compute operational uptime, physical fault frequency, MTBF, downtime, or reliability from these samples.
 - HIGH rows count observations, not distinct emailed HIGH transitions. A state/event log would be needed for an independently verifiable notification count.
-- The dashboard's latest-15 chart is a view of the historical CSV, not a sensor ingestion service.
-- The 30 November JSON snapshot used a fixed vibration test value; the sanitized public demo reintroduces the earlier random simulator. Its behavior must be retested after import.
+- The dashboard's chart is a view of the historical CSV, not a sensor ingestion service.
+- The JSON snapshot used a fixed vibration test value; the sanitized public demo reintroduces the earlier random simulator. Its behavior must be retested after import.
 
-## Future link to ceramic membrane monitoring
-
-The architecture can be extended to real sensor data acquired through PLCs or supported gateways, for example vibration, temperature, pressure, permeate flow, turbidity, or operating-cycle data. Such extension requires a properly specified acquisition interface, time synchronization, sensor-quality checks, process-specific rules, and validation; none is demonstrated by this CSV.
