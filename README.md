@@ -82,6 +82,22 @@ Illustrative transition scenarios, confirmed by manual tests during implementati
 |:--:|:--:|
 | ![HIGH email](screenshots/high_alert_email.png) | ![Recovery email](screenshots/recovery_email.png) |
 
+## Workflow failure detection & operator response
+
+The project also includes a **separate Error Handler** (`Error Trigger → Gmail`). It is linked to the monitoring workflow so that failed *scheduled/production* executions can generate a diagnostic message; error notifications are separate from pump HIGH/recovery alerts.
+
+A controlled failure test used a temporary `Error Handler Verification Test` workflow with `Schedule Trigger → Stop and Error`. The received email identified:
+
+- **Workflow:** `Error Handler Verification Test`
+- **Failed node:** `Stop and Error`
+- **Error message:** `TEST FAILURE - Pump Monitoring Error Handler Verification`
+
+![Redacted error-handler notification from controlled failure test](screenshots/error_handler_notification.png)
+
+*Captured confirmation of an intentionally generated failure in the original n8n instance. Sender details have been redacted for public sharing.*
+
+**What this proves:** the original Error Handler was invoked and successfully sent a diagnostic email after that scheduled test execution failed. It does **not** demonstrate automatic fault correction or email retry guarantees. The sanitized public workflow exports have not been independently re-run after redaction. See [error-handling configuration and limitations](docs/ERROR_HANDLING.md) and [validation evidence](docs/VALIDATION_REPORT.md).
+
 ## Implementation and reproduction
 
 The file [`workflows/pump_monitoring_public_demo.json`](workflows/pump_monitoring_public_demo.json) is a **redacted, corrected demonstration template derived from the main workflow**. It cannot run until you configure your own Google Sheets, Data Table, Gmail credentials, and destination address. Its modifications and current verification limits are disclosed in [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md).
