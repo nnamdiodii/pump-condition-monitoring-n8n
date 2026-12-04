@@ -17,6 +17,12 @@ flowchart LR
 
 On **implementation**, a temporary workflow `Error Handler Verification Test` with `Schedule Trigger → Stop and Error` deliberately failed. The received notification named the test workflow, identified **Stop and Error**, and included the deliberately entered error message. This demonstrates error-handler invocation in that original n8n instance.
 
+## Captured notification evidence
+
+![Redacted Gmail notification for intentional test failure](../screenshots/error_handler_notification.png)
+
+This screenshot was provided from the controlled test and has been redacted to hide the sender identity and email address. It displays the originating test workflow, the `Stop and Error` node and the deliberately generated diagnostic message. The email establishes that the original Error Handler delivered a notification for this **test workflow**, not that it repaired the failed workflow or that every type of future error is guaranteed to reach Gmail.
+
 ## Restore and test
 
 1. Import `workflows/pump_monitoring_error_handler_public_demo.json` into n8n.
